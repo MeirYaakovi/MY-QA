@@ -6,7 +6,7 @@
 
     /* 0. Bigger base font size across the whole mobile site */
     html {
-        font-size: 155%;
+        font-size: 112%;
     }
 
     /* 1. Show/hide profile images */
@@ -17,67 +17,52 @@
         display: block;
     }
 
-    /* 2. Header layout */
+    /* 2. Compact header: photo + name, then one scrollable nav row */
     header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        padding: 0.5em 1em;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        height: auto !important;
+        padding: 8px 12px 6px;
+        display: block;
     }
-
     .header-text {
         display: block;
     }
-
     .header-text h1 {
-        margin-left: 4rem;
-        font-size: 1.5rem;
+        font-size: 1.2rem;
+        line-height: 44px;
+        margin-left: 56px;
+        text-align: left;
     }
-
-    /* 3. Profile image in header (small) */
-    .profile-image {
-        position: static;
-        transform: none;
-        width: 50px;
-        height: 50px;
-        margin-right: 15px;
-        border: 2px solid #FFD700;
-        box-shadow: none;
-        animation: none;
-        transition: none;
-        /* Position it inside the flex row */
+    #mobile-profile-image {
         position: absolute;
         top: 8px;
-        left: 10px;
-    }
-
-    .profile-image:hover {
+        left: 12px;
+        width: 44px;
+        height: 44px;
         transform: none;
+        border-width: 2px;
+        box-shadow: none;
+        animation: none;
     }
-
-    /* 4. Nav */
     nav {
-        margin-top: 0.5em;
+        margin-top: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
     }
-
     nav ul {
+        display: flex;
+        white-space: nowrap;
         text-align: left;
-        padding-left: 0;
     }
-
     nav ul li {
-        display: block;
-        margin: 0.4em 0;
+        margin: 0 18px 0 0;
+    }
+    nav a {
+        padding: 8px 0;
+        margin: 0;
     }
 
-    /* 5. Main padding (must clear the fixed header: photo + title + 6 stacked nav links) */
+    /* 5. Main padding (clears the compact header) */
     main {
-        padding: 400px 12px 20px;
+        padding: 120px 12px 20px;
     }
 
     /* 6. Feature cards stack vertically */
@@ -94,7 +79,11 @@
 
     /* 7. Scroll offset for fixed header */
     section, .hero, .contact, .feature, .about-card {
-        scroll-margin-top: 340px;
+        scroll-margin-top: 110px;
+    }
+
+    .github-button {
+        max-width: 100%;
     }
 
     /* 8. Contact iframe */
